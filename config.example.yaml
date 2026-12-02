@@ -1,0 +1,35 @@
+# Copy to config.yaml and edit. Unknown keys raise an error at start-up.
+# Every value below matches the default in src/config.py.
+camera:
+  backend: picamera2        # use "opencv" to test on a laptop webcam
+  width: 1920               # far below the 64MP sensor on purpose: QR decoding does not need it
+  height: 1080
+  fps: 30
+  autofocus: continuous     # or "manual" with lens_position
+  lens_position: 0.5        # dioptres (1 / distance in m), only used when autofocus is manual
+  opencv_index: 0           # only used when backend is opencv
+
+detector:
+  backend: auto             # ZBar if installed, else OpenCV
+  clahe_retry: true
+
+mavlink:
+  port: /dev/ttyAMA0        # Pi 5 header UART (GPIO14/15), see docs/wiring.md
+  baud: 921600              # must match SERIALx_BAUD on the autopilot (921 = 921600)
+  pause_mode: LOITER
+  resume_mode: AUTO
+  mode_confirm_timeout_s: 3.0
+  release_servo_channel: 9  # SERVO9 = AUX1 on Pixhawk 2.4.8, match your wiring
+  release_pwm_closed: 1100  # us, holds the payload
+  release_pwm_open: 1900    # us, releases the payload. Adjust both to your release mechanism
+
+mission:
+  delivery_waypoint_seq: 3  # mission item number of the delivery waypoint
+  scan_timeout_s: 20
+  confirm_frames: 3
+  release_hold_s: 2.0
+  resume_on_timeout: true
+  expected_payload_ids:     # required: QR contents that authorise a drop
+    - PAYLOAD-A1
+
+log_dir: logs

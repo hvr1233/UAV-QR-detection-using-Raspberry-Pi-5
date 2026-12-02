@@ -1,0 +1,10 @@
+# On Raspberry Pi OS (Bookworm) install the camera, OpenCV and ZBar libraries with apt, not pip:
+#   sudo apt install -y python3-picamera2 python3-opencv libzbar0
+# then create the venv WITH system packages so it can see them:
+#   python3 -m venv --system-site-packages .venv && source .venv/bin/activate
+# On a laptop (bench testing with a webcam) use `pip install opencv-python` instead of the apt packages.
+pymavlink>=2.4.40
+pyzbar>=0.1.9
+PyYAML>=6.0
+numpy
+pytest>=7.0
